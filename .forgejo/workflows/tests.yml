@@ -2,7 +2,9 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    # gitea-mq/**: the merge queue tests each PR merged onto main there and requires these jobs under
+    # the push event.
+    branches: [main, "gitea-mq/**"]
     tags: ["v*.*.*"]
   pull_request:
     branches: [main]
