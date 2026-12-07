@@ -82,6 +82,11 @@ reports:
 
 Each is confirmed against a real PR's statuses before it is required.
 
+`tests.yml` also runs on pushes to `gitea-mq/**`, where the merge queue requires the same three
+jobs under `(push)`. Renovate does not merge its own pull requests: it puts the `merge-queue` label
+on its patch, minor and digest updates (never the `SisyphusMD/project-rules` bump, which waits for
+a maintainer), and the queue merges each once every check and the AI review pass.
+
 ## Break-glass
 
 As in the rules (rule 20). Here that means: the checks run on the runners above and the AI review
@@ -94,7 +99,8 @@ without the Tests workflow.
 Run **Prepare Release** on Forgejo from `main`. Choose a version bump and supply the
 release issue number. The workflow runs both test suites and opens a PR with the
 changelog promotion. Merge it after the required checks pass and while it is up to
-date with `main`. Updating the prepared head invalidates its qualification. If
+date with `main` and while no Renovate pull request labelled `merge-queue` is open, since the
+queue could merge that one first. Updating the prepared head invalidates its qualification. If
 `main` moved, close the stale PR, delete its release branch, and run **Prepare Release**
 again with the same issue. If it already merged, revert the changelog promotion
 through a PR before preparing again.

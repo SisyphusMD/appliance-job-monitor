@@ -6,6 +6,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Ready for the gitea-mq merge queue: `tests.yml` also runs on pushes to `gitea-mq/**`, where the queue requires its jobs under `(push)`, and Renovate labels its patch, minor and digest updates `merge-queue` instead of merging them itself (#40).
 - issue-archive calls project-rules' shared workflow instead of carrying a copy of the job and script (#38).
 - The CI and AI review callers hand the owner's read-only `PROJECT_RULES_TOKEN` to the shared jobs, which will read the owner's private `.project-rules` manifest (SisyphusMD/project-rules#143).
 - CI and AI review call project-rules' shared workflows instead of carrying copies of the jobs (#35).

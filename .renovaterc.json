@@ -36,15 +36,15 @@
       "enabled": false
     },
     {
-      "description": "Automerge patch, minor and digest updates once CI is green. The Home Assistant harness bump is the one that matters: CI runs the whole suite against the new release, so a green run is the evidence the blueprint still works on it.",
+      "description": "Label patch, minor and digest updates for the merge queue, which merges them once every check and the AI review pass. The Home Assistant harness bump is the one that matters: CI runs the whole suite against the new release, so a green run is the evidence the blueprint still works on it. The standard bump is held for review below, so it is excluded here: a later automerge: false does not take a label away.",
       "matchUpdateTypes": ["patch", "minor", "digest"],
-      "automerge": true
+      "excludeDepNames": ["SisyphusMD/project-rules"],
+      "addLabels": ["merge-queue"]
     },
     {
       "description": "The shared standard lives on the self-hosted Forgejo, so the gitea-tags datasource has to be told which host to ask. Held for review: packaging/refresh-pins.sh re-vendors the files on the branch, so the PR is complete, but a standard bump can change release machinery.",
       "matchDepNames": ["SisyphusMD/project-rules"],
-      "registryUrls": ["https://forgejo.bryantserver.com"],
-      "automerge": false
+      "registryUrls": ["https://forgejo.bryantserver.com"]
     },
     {
       "description": "The shellcheck image pin is owned by the shared standard: it lives in the vendored packaging/shellcheck-all.sh, which the drift check forbids editing here. It arrives as a re-vendor instead.",
