@@ -43,3 +43,10 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 37 | pull | closed | [ci: map PROJECT_RULES_TOKEN into the shared jobs](items/0037-ci-map-project-rules-token-into-the-shared-jobs.md) |
 | 38 | issue | closed | [Call project-rules' shared issue-archive workflow](items/0038-call-project-rules-shared-issue-archive-workflow.md) |
 | 39 | pull | closed | [chore(ci): call the shared issue-archive workflow](items/0039-chore-ci-call-the-shared-issue-archive-workflow.md) |
+| 40 | issue | closed | [ci: join the merge queue (step 1)](items/0040-ci-join-the-merge-queue-step-1.md) |
+| 41 | pull | closed | [ci: run Tests on the merge queue branches and label Renovate updates for the queue](items/0041-ci-run-tests-on-the-merge-queue-branches-and-label-renovate-.md) |
+| 42 | pull | closed | [ci: queue PR check runs instead of cancelling them](items/0042-ci-queue-pr-check-runs-instead-of-cancelling-them.md) |
+| 43 | issue | closed | [Merge through the merge queue](items/0043-merge-through-the-merge-queue.md) |
+| 44 | pull | closed | [docs: say pull requests merge through the merge queue](items/0044-docs-say-pull-requests-merge-through-the-merge-queue.md) |
+| 45 | issue | closed | [Revendor the standard at v0.3.2 (ShellCheck 0.12.0 pin and SC2337 fixes)](items/0045-revendor-the-standard-at-v0-3-2-shellcheck-0-12-0-pin-and-sc.md) |
+| 46 | pull | closed | [chore(standard): revendor project-rules v0.3.2](items/0046-chore-standard-revendor-project-rules-v0-3-2.md) |

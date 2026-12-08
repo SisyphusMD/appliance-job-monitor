@@ -1041,5 +1041,178 @@
   "state": "closed",
   "title": "chore(ci): call the shared issue-archive workflow",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "Joins the repo to the house merge queue (cody/agents#720), step 1 of \"The merge queue\" in SisyphusMD/project-rules docs/adopting.md.\n\n- `tests.yml` (`Tests`) also runs on pushes to `gitea-mq/**`, so its three required jobs (lint, test on floor, test on latest) run there under the `push` event. Their `if:` only skips fork and AGit pull requests, so it passes on push. Its concurrency group is already per-ref.\n- `.renovaterc.json`: the `automerge: true` rule on patch, minor and digest becomes `addLabels: [\"merge-queue\"]` on the same update types. The `project-rules` rule (`automerge: false`) is a hold: it is carved out of the labelled rule so a held standard bump is never queued.\n- Docs and CHANGELOG updated.\n\nProof: the merged result on `gitea-mq/proof-<n>` runs the required jobs under push and passes; nothing publishes (Publish runs on `v*` tags only).",
+  "closed_at": "2026-12-07T11:22:49-08:00",
+  "comments": [
+   {
+    "body": "PR 41 is open: green CI and clean AI review, proof branch run passed and was deleted. Waiting on merge; steps 2 and 3 of the queue follow.",
+    "created_at": "2026-12-07T11:21:11-08:00",
+    "id": 78441,
+    "updated_at": "2026-12-07T11:21:11-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-07T10:56:05-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:chore"
+  ],
+  "milestone": null,
+  "number": 40,
+  "state": "closed",
+  "title": "ci: join the merge queue (step 1)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #40\n\nStep 1 of the merge queue (cody/agents#720), per project-rules docs/adopting.md.\n\n- `tests.yml` also runs on push to `gitea-mq/**`. The `if:` on `lint` and `test` only skips fork and AGit pull requests, so all three required jobs run on push. Concurrency was already per ref. `publish.yml` runs only on `v*` tags and the release workflows only on dispatch, so nothing publishes.\n- `.renovaterc.json`: `automerge: true` on patch, minor and digest becomes `addLabels: [\"merge-queue\"]`. `SisyphusMD/project-rules` is excluded from it with `excludeDepNames` because that bump is held for review (the old `automerge: false` is dropped as redundant).\n- CONTRIBUTING and CHANGELOG updated.\n\nProof: this commit pushed to `gitea-mq/proof-40` (branch based on current main, so identical to the merge) ran `Tests / Lint and repository checks (push)`, `Tests / Test on Home Assistant floor (push)` and `Tests / Test on Home Assistant latest (push)`, all success. The proof branch is deleted.\n\nUntil the queue and protection (steps 2 and 3) land, Renovate updates wait for a maintainer.\n",
+  "closed_at": "2026-12-07T11:22:49-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `4883367227`: Clean, focused CI config change that adds gitea-mq/** to the Tests workflow push trigger and switches Renovate from automerge to merge-queue labelling, with the standard bump correctly excluded. The proof branch run validates the trigger, and the docs/CHANGELOG updates match the behaviour.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T11:16:24-08:00",
+    "id": 78424,
+    "updated_at": "2026-12-07T11:16:24-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T11:11:49-08:00",
+  "head": "refs/pull/41/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "74d68689630a7f90261ab41a4ecdb88776ddba7c",
+  "merged": true,
+  "milestone": null,
+  "number": 41,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: run Tests on the merge queue branches and label Renovate updates for the queue",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Refs SisyphusMD/project-rules#183\n\nRe-copy of the shared CI caller after SisyphusMD/project-rules#202: `cancel-in-progress: false` keeps PR check runs queued instead of cancelled, because Forgejo kept re-posting a cancelled run's \"Has been cancelled\" failure over the newer green run. Copies match requires it.\n\nNo tests: copies the shared CI caller; the shared gate's Copies match check proves the copy.\n\n\nRe-run after SisyphusMD/project-rules#202 merged.",
+  "closed_at": "2026-12-07T14:17:59-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `4b49e9e13a`: Clean, minimal re-copy of the shared CI caller after the upstream fix in project-rules#202: one boolean flip (cancel-in-progress true→false) with explanatory comments. The change is justified by the linked issue, the diff is the smallest possible, and the No-tests justification (vendored file verified by Copies match) is valid.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T13:56:42-08:00",
+    "id": 79252,
+    "updated_at": "2026-12-07T14:11:25-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T13:48:28-08:00",
+  "head": "refs/pull/42/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "7e3a2a0b23283583260a4d93e92dfa4b6254a606",
+  "merged": true,
+  "milestone": null,
+  "number": 42,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: queue PR check runs instead of cancelling them",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "PRs here now merge through the merge queue: required check `gitea-mq`, merged by the queue bot. This issue tracks the one-PR proof (a PR behind `main`, tested on `gitea-mq/<n>`, merged by the bot, `main` then contains its head).",
+  "closed_at": "2026-12-07T15:33:55-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T14:34:51-08:00",
+  "kind": "issue",
+  "labels": [],
+  "milestone": null,
+  "number": 43,
+  "state": "closed",
+  "title": "Merge through the merge queue",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #43\n\nOne line in `CHANGELOG.md`. Branched one commit behind `main` on purpose: this PR is the proof that the queue tests a behind PR on `gitea-mq/<n>` and merges it.\n\nNo tests: documentation only.",
+  "closed_at": "2026-12-07T15:33:55-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `9bcb7c9dfc`: The PR adds one CHANGELOG line documenting the merge queue, closing #43. The ci.yml hunk in the diff is an artifact of the branch being intentionally cut one commit behind main (the PR's stated purpose as the merge-queue proof); the author confirmed it is byte-identical to main's current content, so the net change is documentation only.\n\n### Withdrawn\n\n- **F1** (blocking, `.forgejo/workflows/ci.yml:18`) Unrelated CI concurrency change in a docs-only PR (rule 7): The PR title, description (\"One line in CHANGELOG.md\", \"No tests: documentation only\") and linked issue #43 are all about documenting the merge queue. The diff also changes `cancel-in-progress` from `true` to `false` in `ci.yml` and adds a comment citing issue #183. That is an independently useful CI-behaviour fix that does not serve #43 and is not needed for the merge-queue proof (the queue runs on `gitea-mq/**` pushes, not `pull_request_target`). Rule 7 requires it in its own PR. Remove the `ci.yml` hunk from this PR and file it separately against #183.\n  - Reviewer: Withdrawn. The author's explanation is correct: the branch was cut one commit behind main on purpose (as the PR description states) to serve as the merge-queue proof for #43. The ci.yml content is already on main (blob 634b313, prior PR); the hunk appears only because the diff base is behind. The net change this PR introduces is the single CHANGELOG line. Rule 7 is satisfied.\n\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W3siaWQiOiAiRjEiLCAiZmlsZSI6ICIuZm9yZ2Vqby93b3JrZmxvd3MvY2kueW1sIiwgImxpbmUiOiAxOCwgInNldmVyaXR5IjogImJsb2NraW5nIiwgInN0YXR1cyI6ICJ3aXRoZHJhd24iLCAidGl0bGUiOiAiVW5yZWxhdGVkIENJIGNvbmN1cnJlbmN5IGNoYW5nZSBpbiBhIGRvY3Mtb25seSBQUiAocnVsZSA3KSIsICJkZXRhaWwiOiAiVGhlIFBSIHRpdGxlLCBkZXNjcmlwdGlvbiAoXCJPbmUgbGluZSBpbiBDSEFOR0VMT0cubWRcIiwgXCJObyB0ZXN0czogZG9jdW1lbnRhdGlvbiBvbmx5XCIpIGFuZCBsaW5rZWQgaXNzdWUgIzQzIGFyZSBhbGwgYWJvdXQgZG9jdW1lbnRpbmcgdGhlIG1lcmdlIHF1ZXVlLiBUaGUgZGlmZiBhbHNvIGNoYW5nZXMgYGNhbmNlbC1pbi1wcm9ncmVzc2AgZnJvbSBgdHJ1ZWAgdG8gYGZhbHNlYCBpbiBgY2kueW1sYCBhbmQgYWRkcyBhIGNvbW1lbnQgY2l0aW5nIGlzc3VlICMxODMuIFRoYXQgaXMgYW4gaW5kZXBlbmRlbnRseSB1c2VmdWwgQ0ktYmVoYXZpb3VyIGZpeCB0aGF0IGRvZXMgbm90IHNlcnZlICM0MyBhbmQgaXMgbm90IG5lZWRlZCBmb3IgdGhlIG1lcmdlLXF1ZXVlIHByb29mICh0aGUgcXVldWUgcnVucyBvbiBgZ2l0ZWEtbXEvKipgIHB1c2hlcywgbm90IGBwdWxsX3JlcXVlc3RfdGFyZ2V0YCkuIFJ1bGUgNyByZXF1aXJlcyBpdCBpbiBpdHMgb3duIFBSLiBSZW1vdmUgdGhlIGBjaS55bWxgIGh1bmsgZnJvbSB0aGlzIFBSIGFuZCBmaWxlIGl0IHNlcGFyYXRlbHkgYWdhaW5zdCAjMTgzLiIsICJyZXNwb25zZSI6ICJXaXRoZHJhd24uIFRoZSBhdXRob3IncyBleHBsYW5hdGlvbiBpcyBjb3JyZWN0OiB0aGUgYnJhbmNoIHdhcyBjdXQgb25lIGNvbW1pdCBiZWhpbmQgbWFpbiBvbiBwdXJwb3NlIChhcyB0aGUgUFIgZGVzY3JpcHRpb24gc3RhdGVzKSB0byBzZXJ2ZSBhcyB0aGUgbWVyZ2UtcXVldWUgcHJvb2YgZm9yICM0My4gVGhlIGNpLnltbCBjb250ZW50IGlzIGFscmVhZHkgb24gbWFpbiAoYmxvYiA2MzRiMzEzLCBwcmlvciBQUik7IHRoZSBodW5rIGFwcGVhcnMgb25seSBiZWNhdXNlIHRoZSBkaWZmIGJhc2UgaXMgYmVoaW5kLiBUaGUgbmV0IGNoYW5nZSB0aGlzIFBSIGludHJvZHVjZXMgaXMgdGhlIHNpbmdsZSBDSEFOR0VMT0cgbGluZS4gUnVsZSA3IGlzIHNhdGlzZmllZC4ifV0= -->",
+    "created_at": "2026-12-07T14:40:57-08:00",
+    "id": 79553,
+    "updated_at": "2026-12-07T15:10:02-08:00",
+    "user": "forgejo-actions"
+   },
+   {
+    "body": "The `ci.yml` hunk is not a change this PR makes. It is byte-identical to `main`'s `.forgejo/workflows/ci.yml` (blob 634b313, merged in the earlier re-copy PR) and appears only because this branch was cut one commit behind `main` on purpose: the PR is the merge-queue proof that a behind PR is tested on `gitea-mq/<n>` and merged. Against `main` (7e3a2a0b23) the net diff is the one documentation line, so rule 7 holds and \"No tests: documentation only\" is accurate. Without the copied file, the PR head would fail Copies match.",
+    "created_at": "2026-12-07T15:04:09-08:00",
+    "id": 79649,
+    "updated_at": "2026-12-07T15:04:09-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-07T14:35:15-08:00",
+  "head": "refs/pull/44/head",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "c749475b55ea7d49a2e1a4177aa9f77b42f20a13",
+  "merged": true,
+  "milestone": null,
+  "number": 44,
+  "reviews": [],
+  "state": "closed",
+  "title": "docs: say pull requests merge through the merge queue",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "The vendored standard moves to v0.3.2, which fixes ShellCheck 0.12.0 SC2337 in the shared scripts and bumps the shared ShellCheck pin in `packaging/shellcheck-all.sh` to 0.12.0 so the Linux gate fails on what the macOS runners' newer ShellCheck fails on.\n\nPlan: revendor with `packaging/revendor-standard.sh` after bumping `PROJECT_STANDARD`, check that this repo's own scripts are clean under ShellCheck 0.12.0, and keep the standard-sync check green.",
+  "closed_at": "2026-12-07T17:07:19-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T16:44:23-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:chore"
+  ],
+  "milestone": null,
+  "number": 45,
+  "state": "closed",
+  "title": "Revendor the standard at v0.3.2 (ShellCheck 0.12.0 pin and SC2337 fixes)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #45\n\nRevendors the standard at v0.3.2 with `packaging/revendor-standard.sh`: the shared ShellCheck pin becomes 0.12.0 and the vendored release verifier updates. The release-pins value is corrected from 0.2.0 to match the lock. All 17 vendored files match the tag, and ShellCheck 0.12.0 over every script is clean.\n\nNo tests: a mechanical revendor of vendored files, checked by the standard-sync check and the ShellCheck gate.\n",
+  "closed_at": "2026-12-07T17:07:18-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `61073668d2`: Clean mechanical revendor of the shared standard from v0.3.1 to v0.3.2 (ShellCheck pin bump, release verifier update, file mode fix), with a necessary correction to release-pins.env to match the lock. Well-scoped, linked to #45, changelog updated, and the 'No tests' justification is appropriate for vendored files guarded by the standard-sync check and ShellCheck gate.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T16:47:16-08:00",
+    "id": 80049,
+    "updated_at": "2026-12-07T17:05:29-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T16:45:42-08:00",
+  "head": "refs/pull/46/head",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "416f7be00a930b59c16e03b5cb6c93d106724662",
+  "merged": true,
+  "milestone": null,
+  "number": 46,
+  "reviews": [],
+  "state": "closed",
+  "title": "chore(standard): revendor project-rules v0.3.2",
+  "user": "cody"
  }
 ]
