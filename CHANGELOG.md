@@ -6,6 +6,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- The vendored standard moves to v0.3.2: the shared ShellCheck pin is 0.12.0, so the Linux gate fails on what the macOS runners fail on, and the shared release verifier changes with it (#45).
 - Pull requests merge through the merge queue: label a green PR `merge-queue` and the queue tests it on top of `main` and merges it.
 
 - Ready for the gitea-mq merge queue: `tests.yml` also runs on pushes to `gitea-mq/**`, where the queue requires its jobs under `(push)`, and Renovate labels its patch, minor and digest updates `merge-queue` instead of merging them itself (#40).
