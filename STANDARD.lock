@@ -15,10 +15,10 @@
     "packaging/reconcile-releases.sh": "d2be84ae17f9da94605d5cc48bfac396f4fbc3eb0f35a577b464ff69c663694b",
     "packaging/release-common.sh": "767a7e7484f3e7f1289ff87c60a461ca374c2364b064ea37523f614bc8f744f3",
     "packaging/revendor-standard.sh": "100212f3dceb2ba34de81dd6a21c8c732ef3d5919fc8eb0a576a83abafc8bf46",
-    "packaging/shellcheck-all.sh": "14c87d497082a8982044c61c09207845b010e8a5a6f5eecca657cc4c68677c5d",
+    "packaging/shellcheck-all.sh": "fbfe000c70772290f203beeaccc80cbb2ed0c4cf5e67c928ed33691753035add",
     "packaging/verify-release-pr.py": "818f3cbe8627192b86478eb2f615f93b37592b4b95bed8db22695c6438b92562"
   },
-  "source_commit": "4c65c00350872d5243c5438fa7c07c5fea5d47bb",
+  "source_commit": "755955464230e0aa5ffc72c8bbfe71a4400b64a8",
   "source_repo": "SisyphusMD/project-rules",
-  "source_tag": "v0.3.1"
+  "source_tag": "v0.3.2"
 }
