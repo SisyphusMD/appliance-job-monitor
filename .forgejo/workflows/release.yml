@@ -132,7 +132,7 @@ jobs:
       - name: Install uv
         env:
           # renovate: datasource=pypi depName=uv
-          UV: "0.12.5"
+          UV: "0.12.24"
         run: python3 -m pip install "uv==$UV"
       - name: Test
         env:
