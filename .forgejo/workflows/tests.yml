@@ -46,7 +46,7 @@ jobs:
         # One annotation per pin, each directly above its own value, so Renovate pairs them right.
         env:
           # renovate: datasource=pypi depName=yamllint
-          YAMLLINT: "1.37.1"
+          YAMLLINT: "1.38.0"
           # renovate: datasource=pypi depName=ruff
           RUFF: "0.17.8"
         run: python3 -m pip install "yamllint==$YAMLLINT" "ruff==$RUFF"
