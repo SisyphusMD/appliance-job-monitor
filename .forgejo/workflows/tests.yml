@@ -37,11 +37,11 @@ jobs:
         id: setup_python
         continue-on-error: true
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.setup_python.outcome != 'success'
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - name: Install the linters
         # One annotation per pin, each directly above its own value, so Renovate pairs them right.
         env:
