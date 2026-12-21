@@ -50,3 +50,11 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 44 | pull | closed | [docs: say pull requests merge through the merge queue](items/0044-docs-say-pull-requests-merge-through-the-merge-queue.md) |
 | 45 | issue | closed | [Revendor the standard at v0.3.2 (ShellCheck 0.12.0 pin and SC2337 fixes)](items/0045-revendor-the-standard-at-v0-3-2-shellcheck-0-12-0-pin-and-sc.md) |
 | 46 | pull | closed | [chore(standard): revendor project-rules v0.3.2](items/0046-chore-standard-revendor-project-rules-v0-3-2.md) |
+| 47 | pull | closed | [chore(deps): update dependency pytest-homeassistant-custom-component to v0.13.375](items/0047-chore-deps-update-dependency-pytest-homeassistant-custom-com.md) |
+| 48 | pull | closed | [chore(deps): update dependency ruff to v0.17.8](items/0048-chore-deps-update-dependency-ruff-to-v0-17-8.md) |
+| 49 | pull | closed | [chore(deps): update dependency uv to v0.12.24](items/0049-chore-deps-update-dependency-uv-to-v0-12-24.md) |
+| 50 | pull | closed | [chore(deps): update actions/setup-python action to v7.1.0](items/0050-chore-deps-update-actions-setup-python-action-to-v7-1-0.md) |
+| 51 | pull | open | [chore(deps): update dependency python to 3.15](items/0051-chore-deps-update-dependency-python-to-3-15.md) |
+| 52 | pull | open | [chore(deps): update dependency uv to v0.14.0](items/0052-chore-deps-update-dependency-uv-to-v0-14-0.md) |
+| 53 | pull | closed | [chore(deps): update dependency yamllint to v1.38.0](items/0053-chore-deps-update-dependency-yamllint-to-v1-38-0.md) |
+| 54 | issue | open | [Dependency Dashboard](items/0054-dependency-dashboard.md) |
