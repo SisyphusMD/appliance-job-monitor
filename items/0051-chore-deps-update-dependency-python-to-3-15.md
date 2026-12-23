@@ -56,7 +56,7 @@ Python 3.15.0
 
 🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.
 
-♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.
 
 🔕 **Ignore**: Close this PR and you won't be reminded about this update again.
 
@@ -67,13 +67,13 @@ Python 3.15.0
 ---
 
 Refs #6: the standing issue for dependency updates, which the issue-link check requires every pull request to name.
-<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC40IiwibGFiZWxzIjpbIm1lcmdlLXF1ZXVlIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS40NC40In0=-->
+<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC40IiwibGFiZWxzIjpbIm1lcmdlLXF1ZXVlIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS40OC41In0=-->
 
 
 ## forgejo-actions, 2026-12-20T09:06:55-08:00
 
 <!-- ai-review -->
-**AI review** of `592faf97b9`: Straightforward Renovate minor bump of Python 3.14→3.15 in the CI workflow. The diff is two lines, correctly scoped, references the standing issue #6, and carries the merge-queue label as expected for a minor update. No code, security, or process issues found.
+**AI review** of `592faf97b9`: Straightforward Renovate minor bump of the CI Python version from 3.14 to 3.15 in two places in the workflow file, correctly linked to the standing issue #6 and labelled for the merge queue. No issues found.
 
 No findings.
 

@@ -1907,7 +1907,7 @@ gh attestation verify <file-path of downloaded artifact> --bundle <file-path of 
 
 🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.
 
-♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.
 
 🔕 **Ignore**: Close this PR and you won't be reminded about this update again.
 
@@ -1918,13 +1918,13 @@ gh attestation verify <file-path of downloaded artifact> --bundle <file-path of 
 ---
 
 Refs #6: the standing issue for dependency updates, which the issue-link check requires every pull request to name.
-<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC40IiwibGFiZWxzIjpbIm1lcmdlLXF1ZXVlIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS40NC40In0=-->
+<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC40IiwibGFiZWxzIjpbIm1lcmdlLXF1ZXVlIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS40OC41In0=-->
 
 
 ## forgejo-actions, 2026-12-20T09:06:47-08:00
 
 <!-- ai-review -->
-**AI review** of `74575b0c7d`: Straightforward Renovate dependency bump of uv from 0.12.24 to 0.14.0 in two workflow files, properly linked to the standing issue #6. The two-line diff is well within limits, the breaking changes in the release notes are either platform-specific (macOS/Windows certs, not applicable to Linux CI) or transparent (content-addressed cache), and any incompatibility will be caught by the existing test suite in CI and the merge queue. The merge-queue conflict noted by the bot is a rebase issue, not a code problem.
+**AI review** of `74575b0c7d`: Straightforward Renovate bump of uv from 0.12.24 to 0.14.0 in two CI workflow files. The diff is minimal, consistent, and the breaking changes in 0.14.0 (content-addressed cache, system certs on macOS/Windows, download size limits, tar-codec) do not affect this Linux CI pipeline that installs uv via pip and runs the existing test suite. The merge-queue conflict is a CI-state issue, not a code problem.
 
 No findings.
 
